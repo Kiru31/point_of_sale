@@ -13,7 +13,11 @@ public class LoginApplication extends javax.swing.JFrame {
 
     public LoginApplication() {
         initComponents();
+        
     }
+    
+    public static String loggedInUsername = "";
+    
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
@@ -191,6 +195,8 @@ public class LoginApplication extends javax.swing.JFrame {
             if (rs.next()) {
                 String role = rs.getString("role");
                 String fullName = rs.getString("full_name");
+                
+                loggedInUsername = username;
                 
                 JOptionPane.showMessageDialog(this, 
                     "Welcome, " + fullName + "!", 
